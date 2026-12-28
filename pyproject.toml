@@ -1,0 +1,18 @@
+[project]
+name = "my-langgraph-agent"
+version = "0.1.0"
+description = "A stateful AI agent built with LangGraph."
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "langgraph-cli[inmem]>=0.4.0",  # Required to run `langgraph dev` locally
+    "ruff>=0.6.1",
+    "mypy>=1.11.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/my_agent"]
